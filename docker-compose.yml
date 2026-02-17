@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  langchain-app:
+    build: .
+    container_name: langchain-learning-app
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      MODEL_NAME: gpt-3.5-turbo
+      PYTHONUNBUFFERED: 1
+    volumes:
+      - .:/app
+    working_dir: /app
+    command: python main.py
+    restart: on-failure
+    networks:
+      - langchain-network
+
+networks:
+  langchain-network:
+    driver: bridge
